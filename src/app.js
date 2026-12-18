@@ -38,7 +38,7 @@ nl: {
   pSafe: 'Trek een veilige lijn, een die geen derde zijde aan een hokje geeft.',
   pGive: 'Je moet iets weggeven. Geef de kleinste groep: {w}.', pFight: 'Speel zo dat het aantal lange kettingen jou uitkomt.',
   hLine: 'Deze lijn: {l}.',
-  w1: 'één hokje', w2: 'twee hokjes', wN: 'een ketting van {n}', wL: 'een lus van {n}',
+  w1: 'één hokje', w2: 'twee hokjes', wN: 'een ketting van {n}', wL: 'een lus van {n}', wG: 'een groep van {n}',
   coachBusy: 'Coach kijkt mee', coachGo: 'Toch spelen', coachBack: 'Terugnemen',
   cGive: 'Deze lijn geeft {w} weg.', cOpen: 'Deze lijn opent {w}.', cLeave: 'Je laat hokjes liggen die je kon pakken.',
   cTakeAll: 'Je pakt alles, maar dan moet jij de volgende ketting openen. Laat de laatste twee liggen.',
@@ -47,7 +47,7 @@ nl: {
   boxes1: '1 hokje', boxesN: '{n} hokjes',
   anTitle: 'Analyse', anBtn: 'Analyseer partij', anBusy: 'Analyse: zet {a} van {b}', anTag: '{n} zetten bekeken',
   anSum: 'Goed gespeeld: {f}% van de zetten met een echte keuze. {b} blunder(s), samen {x} hokjes verloren.', anNone: 'Geen fouten gevonden.',
-  anTurn: 'Bij zet {k} waren de veilige lijnen op. Er lagen {c}. {who} moest openen.', anChains: '{l} lange ketting(en), {o} lus(sen) en {s} korte',
+  anTurn: 'Bij zet {k} waren de veilige lijnen op. Er lagen {c}. {who} moest openen.', anChains: '{l} lange ketting(en), {o} lus(sen) en {s} korte', anGroups: ', plus {g} vertakte groep(en) die nog uiteenvallen',
   anLoss: '-{x}', anBest: 'beter: {l}', anYou: 'jij', anCpu: 'de computer', anP: 'speler {n}',
   rulesTitle: 'Spelregels',
   rules: ['Om de beurt trek je één lijntje tussen twee puntjes die naast of onder elkaar liggen.', 'Maak je met jouw lijntje een hokje dicht (de vierde zijde), dan is het hokje van jou en moet je nog een keer.', 'Een lijntje kan twee hokjes tegelijk dichtmaken: dan krijg je ze allebei.', 'Als alle lijntjes getrokken zijn, wint wie de meeste hokjes heeft.'],
@@ -95,7 +95,7 @@ en: {
   pSafe: 'Draw a safe line, one that gives no box its third side.',
   pGive: 'You have to give something away. Give the smallest group: {w}.', pFight: 'Play so that the number of long chains suits you.',
   hLine: 'This line: {l}.',
-  w1: 'one box', w2: 'two boxes', wN: 'a chain of {n}', wL: 'a loop of {n}',
+  w1: 'one box', w2: 'two boxes', wN: 'a chain of {n}', wL: 'a loop of {n}', wG: 'a group of {n}',
   coachBusy: 'The coach is checking', coachGo: 'Play it anyway', coachBack: 'Take back',
   cGive: 'This line gives away {w}.', cOpen: 'This line opens {w}.', cLeave: 'You leave boxes you could have taken.',
   cTakeAll: 'You take everything, but then you have to open the next chain. Leave the last two.',
@@ -104,7 +104,7 @@ en: {
   boxes1: '1 box', boxesN: '{n} boxes',
   anTitle: 'Review', anBtn: 'Review game', anBusy: 'Review: move {a} of {b}', anTag: '{n} moves looked at',
   anSum: 'Well played: {f}% of the moves with a real choice. {b} blunder(s), {x} boxes lost in all.', anNone: 'No mistakes found.',
-  anTurn: 'At move {k} the safe lines ran out. There were {c}. {who} had to open.', anChains: '{l} long chain(s), {o} loop(s) and {s} short',
+  anTurn: 'At move {k} the safe lines ran out. There were {c}. {who} had to open.', anChains: '{l} long chain(s), {o} loop(s) and {s} short', anGroups: ', and {g} forked group(s) that will still fall apart',
   anLoss: '-{x}', anBest: 'better: {l}', anYou: 'you', anCpu: 'the computer', anP: 'player {n}',
   rulesTitle: 'Rules',
   rules: ['Take turns drawing one line between two dots that are next to each other or one above the other.', 'If your line closes a box (its fourth side), the box is yours and you move again.', 'One line can close two boxes at once: then you get both.', 'When every line is drawn, whoever has the most boxes wins.'],
@@ -245,13 +245,13 @@ function chainOf(e) {
   if (!c) return null;
   let n = c.boxes.length;
   if (bs.length > 1) { const c2 = all.find(x => x.boxes.indexOf(bs[1]) >= 0); if (c2 && c2 !== c) n += c2.boxes.length; }
-  return { n, loop: c.loop };
+  return { n, loop: c.loop, branch: c.branch };
 }
-function what(c, n) { if (c && c.loop) return t('wL', { n: c.n }); n = c ? c.n : n; return n === 1 ? t('w1') : n === 2 ? t('w2') : t('wN', { n }); }
+function what(c, n) { if (c && c.loop) return t('wL', { n: c.n }); if (c && c.branch && c.n >= 3) return t('wG', { n: c.n }); n = c ? c.n : n; return n === 1 ? t('w1') : n === 2 ? t('w2') : t('wN', { n }); }
 function boxes(x) { x = Math.round(x * 10) / 10; return x === 1 ? t('boxes1') : t('boxesN', { n: String(x).replace('.', S.lang === 'nl' ? ',' : '.') }); }
 function chainCount() {
   const ch = E.chains().filter(c => !c.open);
-  return { long: ch.filter(c => !c.loop && c.boxes.length >= 3).length, loops: ch.filter(c => c.loop).length, short: ch.filter(c => !c.loop && c.boxes.length < 3).length };
+  return { long: ch.filter(c => !c.loop && !c.branch && c.boxes.length >= 3).length, loops: ch.filter(c => c.loop).length, short: ch.filter(c => !c.loop && !c.branch && c.boxes.length < 3).length, groups: ch.filter(c => c.branch).length };
 }
 function wantEven(seat) { return ((G.n + 1) * (G.n + 1)) % 2 === 0 ? seat === 0 : seat === 1; }
 
@@ -361,7 +361,7 @@ function boardSvg(X, o) {
 function chainSvg(X) {
   const n = G.n, out = [];
   for (const ch of X.chains()) {
-    const cls = ch.open ? ' open' : ch.loop ? ' loop' : ch.boxes.length >= 3 ? ' long' : '';
+    const cls = ch.open ? ' open' : ch.loop ? ' loop' : ch.branch ? ' branch' : ch.boxes.length >= 3 ? ' long' : '';
     for (const b of ch.boxes) { const x = M + (b % n) * U, y = M + Math.floor(b / n) * U; out.push('<rect class="cz' + cls + '" x="' + (x + 10) + '" y="' + (y + 10) + '" width="' + (U - 20) + '" height="' + (U - 20) + '" rx="10"/>'); }
     const mid = ch.boxes.slice().sort((a, b) => a - b)[Math.floor(ch.boxes.length / 2)];
     out.push('<text class="chn' + cls + '" x="' + (M + (mid % n) * U + U / 2) + '" y="' + (M + Math.floor(mid / n) * U + U / 2) + '">' + ch.boxes.length + (ch.loop ? '°' : '') + '</text>');
@@ -419,7 +419,7 @@ function renderStats() {
 function renderParity() {
   const cc = chainCount(), D = (G.n + 1) * (G.n + 1), me = E.side();
   $('#parTag').textContent = 'dots ' + D;
-  $('#parity').textContent = 'safe lines   ' + E.safeMoves().length + '\nlong chains  ' + cc.long + '\nloops        ' + cc.loops + '\nshort        ' + cc.short +
+  $('#parity').textContent = 'safe lines   ' + E.safeMoves().length + '\nlong chains  ' + cc.long + '\nloops        ' + cc.loops + '\nshort        ' + cc.short + '\nforked       ' + cc.groups +
     '\ndots+long    ' + (D + cc.long) + ' (' + ((D + cc.long) % 2 ? 'odd' : 'even') + ')' + '\nplayer 1 wants even, player 2 odd' + '\nto move      player ' + (me + 1) + ', ' + ((D + cc.long) % 2 === (me === 0 ? 0 : 1) ? 'on track' : 'needs a change');
 }
 function render() { paint(); renderBars(); renderStatus(); renderStats(); renderParity(); renderAn(); }
@@ -438,7 +438,7 @@ function renderAn() {
     X2.set(G.n, G.n, all.slice(0, tp.k));
     html += '<svg class="anmini board" viewBox="0 0 ' + (G.n * U + 2 * M) + ' ' + (G.n * U + 2 * M) + '">' + boardSvg(X2, { chains: true, by: byMap(tp.k), names: names1(), ghost: -1, hint: -1, cursor: -1, last: -1, fresh: -1 }) + '</svg>';
     const cc = tp.cc;
-    html += '<p class="ansum">' + t('anTurn', { k: tp.k, c: t('anChains', { l: cc.long, o: cc.loops, s: cc.short }), who: cap1(G.opp === 'cpu' ? (tp.seat === G.human ? t('anYou') : t('anCpu')) : t('anP', { n: tp.seat + 1 })) }) + '</p>';
+    html += '<p class="ansum">' + t('anTurn', { k: tp.k, c: t('anChains', { l: cc.long, o: cc.loops, s: cc.short }) + (cc.groups ? t('anGroups', { g: cc.groups }) : ''), who: cap1(G.opp === 'cpu' ? (tp.seat === G.human ? t('anYou') : t('anCpu')) : t('anP', { n: tp.seat + 1 })) }) + '</p>';
   }
   if (bad.length) html += '<div class="anlist">' + bad.map(x => '<span class="n">' + (x.k + 1) + '</span><button type="button" data-k="' + x.k + '" data-b="' + x.best + '">' + lineName(all[x.k]) + ' · ' + t('anBest', { l: lineName(x.best) }) + '</button><span class="l bad">' + t('anLoss', { x: Math.round(x.loss * 10) / 10 }) + '</span>').join('') + '</div>';
   else html += '<p class="ansum">' + t('anNone') + '</p>';
@@ -454,7 +454,7 @@ function turning() {
     X2.set(G.n, G.n, all.slice(0, k));
     if (!X2.over() && !X2.takeable() && !X2.safeMoves().length) {
       const ch = X2.chains().filter(c => !c.open);
-      return { k, seat: X2.side(), cc: { long: ch.filter(c => !c.loop && c.boxes.length >= 3).length, loops: ch.filter(c => c.loop).length, short: ch.filter(c => !c.loop && c.boxes.length < 3).length } };
+      return { k, seat: X2.side(), cc: { long: ch.filter(c => !c.loop && !c.branch && c.boxes.length >= 3).length, loops: ch.filter(c => c.loop).length, short: ch.filter(c => !c.loop && !c.branch && c.boxes.length < 3).length, groups: ch.filter(c => c.branch).length } };
     }
   }
   return null;

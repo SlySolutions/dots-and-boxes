@@ -95,21 +95,25 @@ function chainList() {
   }
   return out;
 }
-/* For the page: every group of boxes that will fall together, as { boxes, loop, open } (open: one can be taken now) */
+/* For the page: every group of boxes that will fall together, as { boxes, loop, open, branch } (open: one can be
+   taken now; branch: not a plain chain or loop but a group that forks, and falls apart later) */
 function chains() {
   const out = [], seen = new Uint8Array(NB);
   for (let b0 = 0; b0 < NB; b0++) {
     if (seen[b0] || cnt[b0] < 2 || cnt[b0] > 3) continue;
-    const boxes = [], st = [b0]; let links = 0, open = false; seen[b0] = 1;
+    const boxes = [], st = [b0]; let links = 0, open = false, branch = false; seen[b0] = 1;
     while (st.length) {
       const b = st.pop(); boxes.push(b); if (cnt[b] === 3) open = true;
+      let deg = 0;
       for (let i = 0; i < 4; i++) {
         const e = be[4 * b + i]; if (drawn[e]) continue;
         const o = other(e, b); if (o < 0 || cnt[o] < 2 || cnt[o] > 3) continue;
-        links++; if (!seen[o]) { seen[o] = 1; st.push(o); }
+        links++; deg++; if (!seen[o]) { seen[o] = 1; st.push(o); }
       }
+      if (deg > 2) branch = true;
     }
-    out.push({ boxes, loop: links / 2 === boxes.length && boxes.length >= 4, open });
+    const loop = !branch && links / 2 === boxes.length && boxes.length >= 4;
+    out.push({ boxes, loop, open, branch: branch || (!loop && links / 2 >= boxes.length) });
   }
   return out;
 }
@@ -254,7 +258,7 @@ function describe(e) {
 function takeable() { let n = 0; for (let b = 0; b < NB; b++) if (cnt[b] === 3) n++; return n; }
 function legal() { const o = []; for (let e = 0; e < E; e++) if (!drawn[e]) o.push(e); return o; }
 function safeMoves() { const o = []; for (let e = 0; e < E; e++) if (isSafe(e)) o.push(e); return o; }
-function longChains() { return chains().filter(x => !x.loop && x.boxes.length >= 3).length; }
+function longChains() { return chains().filter(x => !x.loop && !x.branch && x.boxes.length >= 3).length; }
 
 /* ---------- Choosing a move ----------
    level 1  takes a box when it sees one, otherwise any line

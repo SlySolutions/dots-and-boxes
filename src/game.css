@@ -30,9 +30,10 @@
 .board .cz{fill:color-mix(in srgb,var(--text-2) 10%,transparent)}
 .board .cz.long{fill:color-mix(in srgb,var(--chain) 16%,transparent)}
 .board .cz.loop{fill:color-mix(in srgb,var(--chain) 9%,transparent);stroke:color-mix(in srgb,var(--chain) 45%,transparent);stroke-width:3;stroke-dasharray:4 6}
+.board .cz.branch{fill:color-mix(in srgb,var(--chain) 8%,transparent)}
 .board .cz.open{fill:color-mix(in srgb,var(--bad) 14%,transparent)}
 .board .chn{font:800 30px var(--font-mono);fill:var(--text-2);text-anchor:middle;dominant-baseline:central;pointer-events:none;opacity:.8}
-.board .chn.long,.board .chn.loop{fill:var(--chain);opacity:1}
+.board .chn.long,.board .chn.loop,.board .chn.branch{fill:var(--chain);opacity:1}
 .board .chn.open{fill:var(--bad);opacity:1}
 .board .three{fill:color-mix(in srgb,var(--bad) 16%,transparent)}
 
