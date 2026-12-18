@@ -3,7 +3,7 @@
 **Kamertje verhuren tegen de computer, met hints die kettingen en controle uitleggen, in de browser.**
 Eén HTML-bestand: geen account, geen cookies, geen analytics, en er wordt niets naar iemand gestuurd. Te installeren als app en offline te gebruiken. Nederlands en Engels.
 
-Live op https://slysolutions.nl/dots-and-boxes/ (sinds 18 december 2026).
+Live op https://slysolutions.nl/dots-and-boxes/ (sinds 18 december 2026). Broncode: https://github.com/SlySolutions/dots-and-boxes
 
 *English: see [README.md](README.md). Ontwerpkeuzes: [docs/BESLISSINGEN.md](docs/BESLISSINGEN.md).*
 

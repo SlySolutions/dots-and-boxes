@@ -3,7 +3,7 @@
   "brand": ["Sly ", "Dots and Boxes"],
   "slug": "dots-and-boxes",
   "site": "https://slysolutions.nl",
-  "repo": "",
+  "repo": "https://github.com/SlySolutions/dots-and-boxes",
   "storage": "slydotsandboxes_v1",
   "cache": "slydotsandboxes-v1",
   "offline": true,

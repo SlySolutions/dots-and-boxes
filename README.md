@@ -3,7 +3,7 @@
 **Dots and Boxes against the computer, with hints that explain chains and control, in the browser.**
 A single HTML file: no account, no cookies, no analytics, and nothing is sent to anyone. Can be installed as an app and works offline. Dutch and English.
 
-Live at https://slysolutions.nl/dots-and-boxes/ (since 18 December 2026).
+Live at https://slysolutions.nl/dots-and-boxes/ (since 18 December 2026). Source: https://github.com/SlySolutions/dots-and-boxes
 
 *Nederlands: zie [README.nl.md](README.nl.md). Design decisions (Dutch): [docs/BESLISSINGEN.md](docs/BESLISSINGEN.md).*
 
