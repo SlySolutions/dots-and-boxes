@@ -1,0 +1,93 @@
+  <section class="intro" id="top">
+    <div class="eyebrow" data-i18n="eyebrow"></div>
+    <h1 data-i18n="h1"></h1>
+    <p data-i18n="intro"></p>
+  </section>
+
+  <div class="layout">
+    <section class="play" aria-label="Bord" data-i18n-aria="boardLbl">
+      <div class="stage">
+        <div class="bar" id="barTop"><span class="mk"></span><span class="who"></span><span class="cap"></span><b class="pts num"></b></div>
+        <div class="boardwrap" id="wrap">
+          <svg class="board" id="board" role="group" aria-label="Bord" data-i18n-aria="boardLbl"></svg>
+        </div>
+        <div class="bar" id="barBot"><span class="mk"></span><span class="who"></span><span class="cap"></span><b class="pts num"></b></div>
+        <div class="status" id="status" role="status" aria-live="polite"><span id="statusText"></span><span class="sub" id="statusSub"></span><button class="btn primary" id="bShare" type="button" data-i18n="shareRes" hidden></button></div>
+        <div class="acts">
+          <button class="btn" id="bUndo" type="button"><span>◀</span><i data-i18n="undo"></i></button>
+          <button class="btn" id="bRedo" type="button"><span>▶</span><i data-i18n="redo"></i></button>
+          <button class="btn" id="bHint" type="button"><span>?</span><i data-i18n="hintBtn"></i></button>
+          <button class="btn" id="bNew" type="button"><span>↻</span><i data-i18n="again"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <div class="side">
+      <section class="card" id="cardNew">
+        <div class="head"><h2 data-i18n="newTitle"></h2><span class="eyebrow" id="lvName"></span></div>
+        <div class="fld" style="margin-top:0"><span class="l" data-i18n="size"></span>
+          <div class="seg" id="segSize"><button type="button" data-v="3">3×3</button><button type="button" data-v="4">4×4</button><button type="button" data-v="5">5×5</button><button type="button" data-v="7">7×7</button></div></div>
+        <p class="hint" id="sizeDesc"></p>
+        <div class="fld"><span class="l" data-i18n="opp"></span>
+          <div class="seg" id="segOpp"><button type="button" data-v="cpu" data-i18n="oppCpu"></button><button type="button" data-v="human" data-i18n="oppHuman"></button><button type="button" data-v="self" data-i18n="oppSelf"></button></div></div>
+        <div id="lvWrap">
+          <div class="levels" id="levels" role="group" style="--lv:6"></div>
+          <p class="hint" id="lvDesc"></p>
+          <div class="fld" id="firstWrap"><span class="l" data-i18n="first"></span>
+            <div class="seg" id="segFirst"><button type="button" data-v="me" data-i18n="firstMe"></button><button type="button" data-v="cpu" data-i18n="firstCpu"></button></div></div>
+        </div>
+        <div class="row" style="margin-top:12px"><button class="btn primary" id="bStart" type="button" data-i18n="newGame"></button></div>
+      </section>
+
+      <section class="card" id="cardHint">
+        <div class="head"><h2 data-i18n="hintTitle"></h2><span class="eyebrow" id="hintUsed"></span></div>
+        <label for="rngHint" class="hint" style="margin:0" data-i18n="hintHow"></label>
+        <input type="range" id="rngHint" min="1" max="3" step="1" value="1">
+        <div class="ticks" id="hintTicks" style="--ticks:3"><span data-i18n="hd1"></span><span data-i18n="hd2"></span><span data-i18n="hd3"></span></div>
+        <div class="row" style="margin-top:10px"><button class="btn primary" id="bHint2" type="button" data-i18n="hintGo"></button><button class="btn" id="bHintOff" type="button" data-i18n="hintHide"></button></div>
+        <div class="hintout" id="hintOut" aria-live="polite"></div>
+      </section>
+
+      <section class="card" id="cardAn" hidden>
+        <div class="head"><h2 data-i18n="anTitle"></h2><span class="eyebrow" id="anTag"></span></div>
+        <div class="row"><button class="btn primary" id="bAn" type="button" data-i18n="anBtn"></button></div>
+        <div id="anOut"></div>
+      </section>
+
+      <details class="card" id="cardRules">
+        <summary><h2 data-i18n="rulesTitle"></h2></summary>
+        <ol class="rules" id="rulesList"></ol>
+        <h3 class="sub3" data-i18n="tipsTitle"></h3>
+        <ol class="rules" id="tipsList"></ol>
+      </details>
+
+      <section class="card">
+        <div class="head"><h2 data-i18n="shareTitle"></h2></div>
+        <div class="row"><button class="btn primary" id="bLink" type="button" data-i18n="copyLink"></button></div>
+        <p class="hint" data-i18n="linkNote"></p>
+      </section>
+
+      <section class="card" id="cardStat">
+        <div class="head"><h2 data-i18n="statTitle"></h2><span class="eyebrow" id="statLv"></span></div>
+        <div class="stat" id="stat"></div>
+        <div class="row" style="margin-top:10px"><button class="btn" id="bStatReset" type="button" data-i18n="statReset"></button></div>
+      </section>
+
+      <details class="card" id="cardOpt">
+        <summary><h2 data-i18n="optTitle"></h2></summary>
+        <div class="fld" style="margin-top:0"><label for="oCoach" data-i18n="oCoach"></label><input type="checkbox" id="oCoach"></div>
+        <div class="fld"><label for="oChains" data-i18n="oChains"></label><input type="checkbox" id="oChains"></div>
+        <div class="fld"><label for="oSound" data-i18n="oSound"></label><input type="checkbox" id="oSound"></div>
+        <p class="keys" data-i18n-html="keys"></p>
+      </details>
+
+      <section class="card nerdonly">
+        <div class="head"><h2>chains.parity</h2><span class="eyebrow" id="parTag"></span></div>
+        <pre class="term" id="parity"></pre>
+      </section>
+      <section class="card nerdonly">
+        <div class="head"><h2>engine.log</h2></div>
+        <pre class="term" id="term"></pre>
+      </section>
+    </div>
+  </div>

@@ -1,0 +1,25 @@
+{
+  "name": "Sly Dots and Boxes",
+  "brand": ["Sly ", "Dots and Boxes"],
+  "slug": "dots-and-boxes",
+  "site": "https://slysolutions.nl",
+  "repo": "",
+  "storage": "slydotsandboxes_v1",
+  "cache": "slydotsandboxes-v1",
+  "offline": true,
+
+  "title": "Sly Dots and Boxes: kamertje verhuren tegen de computer, zonder dat er iets je browser verlaat",
+  "description": "Kamertje verhuren (Dots and Boxes) tegen de computer: zes niveaus van gretig tot meester, hints die uitleggen waarom, een coach bij een blunder en analyse met de kettingen in beeld. Play Dots and Boxes against the computer. Alles draait in je browser: geen account, geen cookies, geen tracking.",
+  "about": "play Dots and Boxes against the computer, with hints that explain chains and control.",
+  "og_description": "Play Dots and Boxes against the computer: six levels from greedy to master, hints that explain chains and control, a blunder coach and a review of every game. No account, no cookies, nothing leaves your browser.",
+  "og_alt": "Sly Dots and Boxes: a grid of dots with lines and captured boxes in orange and blue, Dots and Boxes against the computer without an account or tracking",
+  "manifest_description": "Play Dots and Boxes against the computer. Everything runs in your browser.",
+
+  "kit": {
+    "css": ["base", "play"],
+    "js": ["core", "share", "update", "sound", "worker", "hints", "history"]
+  },
+  "css": ["game.css"],
+  "body": "body.html",
+  "js": ["engine.js", "app.js"]
+}
